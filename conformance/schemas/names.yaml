@@ -1,0 +1,48 @@
+version: 1
+schemas:
+  # Names that Rust or the generated code also uses.
+  - name: Option
+    fields:
+      - {name: type, type: utf8}
+      - {name: self, type: "list<struct<gen: int32>>"}
+  - name: String
+    fields:
+      - {name: "unit price (€)", type: utf8}
+      - {name: unit_price, type: utf8}
+      - {name: 1st, type: binary}
+      - {name: 单价, type: "struct<x: int32>"}
+      - {name: 'quote " and \\ backslash', type: int32}
+      - {name: rows, type: int32}
+      - {name: array, type: int32}
+      - {name: index, type: int32}
+      - {name: source, type: int32}
+      - {name: column_0, type: int32}
+      - {name: values, type: utf8}
+  # A schema has the name that a column of another one would get.
+  - name: Order
+    metadata: {owner: "sales \"team\"", version: "3"}
+    fields:
+      - {name: items, type: "list<struct<x: int32>>", metadata: {unit: pieces}}
+      - {name: columns, type: "struct<x: int32>"}
+      - {name: Items, type: "union<a: int32, A: utf8, Self: bool>"}
+  - name: OrderItems
+    fields:
+      - {name: x, type: int32}
+  - name: Empty
+    fields: []
+  - name: Level
+    fields:
+      - {name: level, type: "dictionary<int8, utf8>"}
+  # Modules.
+  - name: i32.Value
+    fields:
+      - {name: x, type: int32}
+  - name: shop.Order
+    fields:
+      - {name: names, type: "list<utf8>"}
+  - name: shop.eu.Order
+    fields:
+      - {name: place, type: "struct<name: utf8, codes: map<int32, dictionary<int8, utf8>>>"}
+  - name: arrow.std.Vec
+    fields:
+      - {name: x, type: "list<int32>"}

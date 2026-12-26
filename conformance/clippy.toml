@@ -1,0 +1,2 @@
+# The schemas of the tests nest types much deeper than real ones.
+type-complexity-threshold = 100000

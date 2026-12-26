@@ -1,3 +1,22 @@
 [workspace]
-members = ["schema", "codegen", "compiler", "integration-tests"]
 resolver = "2"
+members = ["compiler", "cli", "conformance"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/Shuozeli/arrowc"
+keywords = ["arrow", "schema", "codegen", "compiler", "columnar"]
+categories = ["development-tools", "encoding", "data-structures"]
+
+[workspace.dependencies]
+arrow = { version = "60.3", default-features = false }
+arrow-ipc = { version = "60.3", default-features = false }
+arrow-schema = { version = "60.3", default-features = false }
+arrowc-rs-compiler = { path = "compiler", version = "0.1.0" }
+
+# So much generated code takes very long to optimize.
+[profile.release.package.arrowc-conformance]
+opt-level = 0

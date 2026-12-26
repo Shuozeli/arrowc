@@ -1,0 +1,24 @@
+[package]
+name = "arrowc-rs"
+description = "Apache Arrow schema compiler: turns YAML schemas into Rust code and Arrow IPC schemas"
+readme = "README.md"
+include = ["/src/**", "/LICENSE", "/README.md"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "arrowc"
+path = "src/main.rs"
+
+[dependencies]
+arrowc-rs-compiler = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+arrow-ipc = { workspace = true }
+tempfile = "3"

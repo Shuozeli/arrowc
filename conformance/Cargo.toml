@@ -1,0 +1,16 @@
+[package]
+name = "arrowc-conformance"
+description = "Checks generated code against arrow, pyarrow and DuckDB"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+arrow = { workspace = true, features = ["ipc"] }
+rand = "0.9"
+
+[build-dependencies]
+arrowc-rs-compiler = { workspace = true }

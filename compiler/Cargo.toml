@@ -1,16 +1,25 @@
 [package]
-name = "arrowc"
-version = "0.1.0"
-edition = "2021"
-description = "Arrow schema compiler -- generates strongly-typed code from JSON/YAML schema declarations"
-license = "MIT"
-
-[[bin]]
-name = "arrowc"
-path = "src/main.rs"
+name = "arrowc-rs-compiler"
+description = "Apache Arrow schema compiler as a library: a YAML schema language, Rust code generation and Arrow IPC schemas"
+readme = "README.md"
+include = ["/src/**", "/LICENSE", "/README.md"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
-arrowc-schema = { path = "../schema" }
-arrowc-codegen = { path = "../codegen" }
-clap = { version = "4", features = ["derive"] }
+arrow-ipc = { workspace = true }
+arrow-schema = { workspace = true }
+heck = "0.5"
+prettyplease = "0.2"
+proc-macro2 = "1"
+quote = "1"
+serde = { version = "1", features = ["derive"] }
+serde_norway = "0.9"
+syn = { version = "2", default-features = false, features = ["full", "parsing", "printing"] }
 thiserror = "2"
+unicode-ident = "1"
